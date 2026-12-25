@@ -765,7 +765,8 @@ section {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--spacing-2xl);
-    align-items: center;
+    /* Card and chart panel share the same top and bottom edges */
+    align-items: stretch;
 }
 
 .about-preview-content {
@@ -785,6 +786,8 @@ section {
 }
 
 .about-visual {
+    display: flex;
+    height: 100%;
     background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
     border-radius: var(--border-radius-lg);
     padding: var(--spacing-lg);
@@ -792,6 +795,10 @@ section {
 }
 
 .about-visual-window {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
     background-color: var(--color-surface);
     border: 1px solid var(--color-medium-grey);
     border-radius: var(--border-radius);
@@ -814,6 +821,8 @@ section {
 .about-visual-chart {
     width: 100%;
     height: auto;
+    max-height: 360px;
+    margin: auto 0;
     display: block;
 }
 
